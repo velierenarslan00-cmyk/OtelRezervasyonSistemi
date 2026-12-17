@@ -1,4 +1,5 @@
 using Microsoft.Data.SqlClient;
+using OtelRezervasyon.Istisnalar;
 
 namespace OtelRezervasyon.Formlar
 {
@@ -19,6 +20,9 @@ namespace OtelRezervasyon.Formlar
         {
             switch (ex)
             {
+                case OdaDoluException:
+                    MessageBox.Show(ex.Message, "Oda Dolu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    break;
                 case ArgumentException:              // doğrulama hataları (ArgumentOutOfRange dahil)
                 case InvalidOperationException:      // iş kuralı ihlalleri
                     Uyari(ex.Message);

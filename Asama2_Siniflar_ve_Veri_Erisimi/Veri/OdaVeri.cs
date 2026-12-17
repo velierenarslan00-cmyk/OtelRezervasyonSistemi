@@ -23,6 +23,33 @@ namespace OtelRezervasyon.Veri
             return NesneyeCevir(Listele());
         }
 
+        /// <summary>
+        /// Verilen tarih aralığında boş, bakımda olmayan ve kapasitesi yeten odalar.
+        /// Çakışma kuralı: mevcut.Giris &lt; yeni.Cikis VE mevcut.Cikis &gt; yeni.Giris
+        /// </summary>
+        public static List<Oda> MusaitOdalar(DateTime giris, DateTime cikis, int kisiSayisi)
+        {
+            string sql = SecimSql + @"
+                WHERE o.Durum <> @bakimda
+                  AND o.Kapasite >= @kisi
+                  AND NOT EXISTS (SELECT 1 FROM dbo.Rezervasyonlar r
+                                  WHERE r.OdaId = o.OdaId
+                                    AND r.Durum IN (@aktif, @checkIn)
+                                    AND r.GirisTarihi < @cikis
+                                    AND r.CikisTarihi > @giris)
+                ORDER BY o.TabanFiyat, o.OdaNo";
+
+            DataTable tablo = TabloGetir(sql,
+                Parametre("@bakimda", OdaDurumu.Bakimda),
+                Parametre("@kisi", kisiSayisi),
+                Parametre("@aktif", RezervasyonDurumu.Aktif),
+                Parametre("@checkIn", RezervasyonDurumu.CheckIn),
+                Parametre("@giris", giris.Date),
+                Parametre("@cikis", cikis.Date));
+
+            return NesneyeCevir(tablo);
+        }
+
         public static int Ekle(Oda oda)
         {
             const string sql = @"

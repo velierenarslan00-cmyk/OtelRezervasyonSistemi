@@ -2,9 +2,13 @@ namespace OtelRezervasyon.Modeller
 {
     /// <summary>
     /// Tüm oda türlerinin taban (soyut) sınıfı.
+    /// Ücret hesabı virtual metotlarla yapılır; alt sınıflar override ederek kendi kurallarını uygular.
     /// </summary>
     public abstract class Oda
     {
+        public const decimal KahvaltiKisiBasiGecelik = 150m; // kahvaltı: kişi başı / gece
+        public const decimal TransferUcreti = 400m;          // havalimanı transferi: konaklama başına
+
         public int OdaId { get; set; }
         public string OdaNo { get; set; }
         public int Kat { get; set; }
@@ -34,6 +38,22 @@ namespace OtelRezervasyon.Modeller
         }
 
         public bool KisiSayisiUygunMu(int kisiSayisi) => kisiSayisi >= 1 && kisiSayisi <= Kapasite;
+
+        /// <summary>Bir gecelik oda ücreti. Varsayılan: taban fiyat.</summary>
+        public virtual decimal GecelikUcretHesapla(int kisiSayisi)
+        {
+            KisiKontrol(kisiSayisi);
+            return TabanFiyat;
+        }
+
+        /// <summary>Konaklama boyunca ek hizmetlerin toplam ücreti. Varsayılan: kahvaltı + transfer ücretli.</summary>
+        public virtual decimal EkHizmetUcreti(int geceSayisi, int kisiSayisi, bool kahvalti, bool transfer)
+        {
+            decimal toplam = 0m;
+            if (kahvalti) toplam += KahvaltiKisiBasiGecelik * kisiSayisi * geceSayisi;
+            if (transfer) toplam += TransferUcreti;
+            return toplam;
+        }
 
         protected void KisiKontrol(int kisiSayisi)
         {

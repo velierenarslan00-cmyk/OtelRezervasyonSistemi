@@ -44,9 +44,12 @@ namespace OtelRezervasyon.Formlar
             Button btnMusteri = Buton("Müşteri Kayıt", 165);
             btnMusteri.Click += (s, e) => { using (var f = new MusteriKayitForm()) f.ShowDialog(this); };
 
+            Button btnRezervasyon = Buton("Rezervasyon / Check-in / Check-out", 215);
+            btnRezervasyon.Click += (s, e) => { using (var f = new RezervasyonForm()) f.ShowDialog(this); };
+
             
 
-            Controls.AddRange(new Control[] { lblBaslik, lblRol, cmbRol, btnOda, btnMusteri });
+            Controls.AddRange(new Control[] { lblBaslik, lblRol, cmbRol, btnOda, btnMusteri, btnRezervasyon });
 
             Shown += (s, e) =>
             {

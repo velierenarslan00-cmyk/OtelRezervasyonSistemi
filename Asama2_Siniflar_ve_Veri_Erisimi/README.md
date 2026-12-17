@@ -15,7 +15,6 @@
 | `Veri/OdaVeri.cs` | Odalar tablosu: listele, ekle, güncelle, sil |
 | `Veri/MusteriVeri.cs` | Musteriler tablosu: ekle, listele, TC kontrolü |
 | `Modeller/Musteri.cs` | `Musteri(ad, telefon)` ve `Musteri(ad, telefon, tc, eposta)` kurucuları |
-| `Modeller/Oda.cs`, `TekKisilikOda.cs`, `CiftKisilikOda.cs`, `Suit.cs`, `OdaFabrikasi.cs` | Oda sınıfları (henüz ücret hesabı yok) |
 | `Modeller/Sabitler.cs` | Oda türü, oda durumu, rezervasyon durumu, ödeme türü sabitleri |
 | `Formlar/AnaForm.cs` | Ana menü ve rol seçimi |
 | `Formlar/OdaListeForm.cs` | Oda listeleme ve yönetimi |
@@ -34,6 +33,3 @@ TC ve e-posta boş bırakılırsa formda iki parametreli kurucu kullanılır.
 TekDegerGetir("SELECT COUNT(*) FROM dbo.Musteriler WHERE TcKimlikNo = @tc",
               Parametre("@tc", tcKimlikNo));
 ```
-
-> Bu aşamada `Oda` sınıfları yalnızca oda bilgilerini tutar; ücret hesabı Aşama 3'te eklenir.
-> Oda sınıfları Aşama 3'te kalıtım konusuyla birlikte o klasöre taşınır.
