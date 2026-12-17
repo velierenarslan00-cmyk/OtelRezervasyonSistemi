@@ -1,0 +1,6 @@
+# Visual Studio / .NET derleme çıktıları
+.vs/
+bin/
+obj/
+*.user
+*.suo
