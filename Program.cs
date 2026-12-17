@@ -1,4 +1,5 @@
 using System.Globalization;
+using OtelRezervasyon.Formlar;
 
 namespace OtelRezervasyon
 {
@@ -12,9 +13,7 @@ namespace OtelRezervasyon
             CultureInfo.DefaultThreadCurrentUICulture = new CultureInfo("tr-TR");
 
             ApplicationConfiguration.Initialize();
-
-            // 1. hafta: proje iskeleti. Formlar 2. haftada eklenecek.
-            Application.Run(new Form { Text = "Otel Rezervasyon Sistemi - VELİ EREN ARSLAN - 363425028" });
+            Application.Run(new AnaForm());
         }
     }
 }
