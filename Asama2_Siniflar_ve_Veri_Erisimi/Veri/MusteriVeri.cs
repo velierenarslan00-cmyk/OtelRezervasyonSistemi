@@ -45,15 +45,12 @@ namespace OtelRezervasyon.Veri
             var liste = new List<Musteri>();
             foreach (DataRow satir in Listele().Rows)
             {
-                // TC veya e-posta varsa 4 parametreli, yoksa 2 parametreli kurucu kullanılır
-                string tc = satir["TcKimlikNo"] as string;
-                string eposta = satir["Eposta"] as string;
-                Musteri m = (tc == null && eposta == null)
-                    ? new Musteri(satir["AdSoyad"].ToString(), satir["Telefon"].ToString())
-                    : new Musteri(satir["AdSoyad"].ToString(), satir["Telefon"].ToString(), tc, eposta);
-
-                m.MusteriId = Convert.ToInt32(satir["MusteriId"]);
-                liste.Add(m);
+                liste.Add(Musteri.VeritabanindanYukle(
+                    Convert.ToInt32(satir["MusteriId"]),
+                    satir["AdSoyad"].ToString(),
+                    satir["Telefon"].ToString(),
+                    satir["TcKimlikNo"] as string,
+                    satir["Eposta"] as string));
             }
             return liste;
         }

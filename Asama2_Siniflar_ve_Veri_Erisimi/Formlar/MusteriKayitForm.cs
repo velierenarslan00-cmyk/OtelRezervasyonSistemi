@@ -28,6 +28,7 @@ namespace OtelRezervasyon.Formlar
 
         private void BilesenleriOlustur()
         {
+            SuspendLayout();
             Text = "Müşteri Kayıt";
             ClientSize = new Size(900, 500);
             StartPosition = FormStartPosition.CenterParent;
@@ -89,6 +90,12 @@ namespace OtelRezervasyon.Formlar
 
             Controls.AddRange(new Control[] { grpKayit, lblNot, lblAra, txtAra, dgvMusteriler });
             AcceptButton = btnKaydet;
+
+            // Yüksek DPI (%125, %150) ekranlarda form ve kontroller orantılı büyüsün
+            AutoScaleDimensions = new SizeF(96F, 96F);
+            AutoScaleMode = AutoScaleMode.Dpi;
+            ResumeLayout(false);
+            PerformLayout();
         }
 
         private void Listele()

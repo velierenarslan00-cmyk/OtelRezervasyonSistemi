@@ -13,6 +13,7 @@ namespace OtelRezervasyon.Formlar
 
         public AnaForm()
         {
+            SuspendLayout();
             Text = "Otel Rezervasyon Sistemi";
             ClientSize = new Size(420, 340);
             StartPosition = FormStartPosition.CenterScreen;
@@ -50,6 +51,12 @@ namespace OtelRezervasyon.Formlar
             
 
             Controls.AddRange(new Control[] { lblBaslik, lblRol, cmbRol, btnOda, btnMusteri, btnRezervasyon });
+
+            // Yüksek DPI (%125, %150) ekranlarda form ve kontroller orantılı büyüsün
+            AutoScaleDimensions = new SizeF(96F, 96F);
+            AutoScaleMode = AutoScaleMode.Dpi;
+            ResumeLayout(false);
+            PerformLayout();
 
             Shown += (s, e) =>
             {

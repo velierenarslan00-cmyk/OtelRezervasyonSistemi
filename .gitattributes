@@ -1,0 +1,7 @@
+# Satır sonları: depoda LF, Windows'ta CRLF (Visual Studio ile uyumlu)
+* text=auto
+*.cs     text eol=crlf
+*.sln    text eol=crlf
+*.csproj text eol=crlf
+*.sql    text eol=crlf
+*.md     text eol=crlf

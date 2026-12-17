@@ -46,6 +46,24 @@ namespace OtelRezervasyon.Modeller
             }
         }
 
+        private Musteri() { }
+
+        /// <summary>
+        /// Veritabanındaki kaydı nesneye çevirir. Kayıt zaten kaydedilmiş olduğu için yeniden doğrulanmaz;
+        /// böylece elle girilmiş tek bir hatalı satır tüm müşteri listesinin açılmasını engellemez.
+        /// </summary>
+        public static Musteri VeritabanindanYukle(int musteriId, string adSoyad, string telefon, string tcKimlikNo, string eposta)
+        {
+            return new Musteri
+            {
+                MusteriId = musteriId,
+                AdSoyad = adSoyad,
+                Telefon = telefon,
+                TcKimlikNo = string.IsNullOrWhiteSpace(tcKimlikNo) ? null : tcKimlikNo.Trim(),
+                Eposta = string.IsNullOrWhiteSpace(eposta) ? null : eposta.Trim()
+            };
+        }
+
         public override string ToString() => $"{AdSoyad} ({Telefon})";
     }
 }

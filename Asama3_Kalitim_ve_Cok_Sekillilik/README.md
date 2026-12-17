@@ -5,7 +5,7 @@
 - `virtual GecelikUcretHesapla()` ve `virtual EkHizmetUcreti()` metotları alt sınıflarda `override` edildi.
 - `Tutar` sınıfı ücret dökümünü çıkarır (konaklama, ek hizmet, %10 KDV, genel toplam).
 - `Rezervasyon` kurucusu tarihleri, kapasiteyi ve odanın müsaitliğini kontrol eder; çakışma varsa `OdaDoluException` fırlatır.
-- Rezervasyon formu: müsait oda arama, `List<Oda>` ile çok şekilli ücret hesabı, rezervasyon, check-in ve check-out.
+- Rezervasyon formu: müsait oda arama, `List<Oda>` ile çok şekilli ücret hesabı, rezervasyon, check-in, check-out ve iptal.
 
 ## Ücret kuralları
 | Oda | Gecelik ücret | Ek hizmet |
@@ -33,7 +33,7 @@ foreach (Oda oda in _musaitOdalar)          // her eleman Tek, Çift veya Suit
 | `Modeller/Tutar.cs` | Ücret dökümü |
 | `Modeller/Rezervasyon.cs` | Kurucuda tarih çakışması ve müsaitlik kontrolü |
 | `Istisnalar/OdaDoluException.cs` | Özel istisna sınıfı |
-| `Veri/RezervasyonVeri.cs` | Rezervasyon kaydı (transaction), check-in, check-out ve ödeme |
+| `Veri/RezervasyonVeri.cs` | Rezervasyon kaydı (transaction), check-in, check-out, ödeme ve iptal |
 | `Formlar/RezervasyonForm.cs` | Rezervasyon, check-in ve check-out ekranı |
 
 ## Önceki aşamalarda yapılan değişiklikler

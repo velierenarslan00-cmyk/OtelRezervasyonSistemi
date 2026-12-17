@@ -169,6 +169,24 @@ namespace OtelRezervasyon.Veri
             });
         }
 
+        /// <summary>İptal: yalnızca check-in yapılmamış (Aktif) rezervasyon iptal edilebilir. Oda durumu değişmez.</summary>
+        public static void Iptal(int rezervasyonId)
+        {
+            IslemIcindeCalistir((baglanti, tx) =>
+            {
+                DataRow r = RezervasyonOku(baglanti, tx, rezervasyonId);
+
+                if (r["Durum"].ToString() != RezervasyonDurumu.Aktif)
+                    throw new InvalidOperationException(
+                        "Yalnızca check-in yapılmamış ('Aktif') rezervasyon iptal edilebilir. Konaklayan misafir için check-out yapın.");
+
+                Komut("UPDATE dbo.Rezervasyonlar SET Durum = @durum WHERE RezervasyonId = @rezId",
+                      baglanti, tx, Parametre("@durum", RezervasyonDurumu.Iptal), Parametre("@rezId", rezervasyonId))
+                    .ExecuteNonQuery();
+                return 0;
+            });
+        }
+
         private static DataRow RezervasyonOku(SqlConnection baglanti, SqlTransaction tx, int rezervasyonId)
         {
             SqlCommand komut = Komut(@"

@@ -45,7 +45,7 @@ namespace OtelRezervasyon.Formlar
         private DateTimePicker dtpGiris, dtpCikis;
         private NumericUpDown nudKisi;
         private CheckBox chkKahvalti, chkTransfer;
-        private Button btnYeniMusteri, btnAra, btnRezervasyonYap, btnCheckIn, btnCheckOut, btnYenile;
+        private Button btnYeniMusteri, btnAra, btnRezervasyonYap, btnCheckIn, btnCheckOut, btnIptal, btnYenile;
         private DataGridView dgvMusaitOdalar, dgvRezervasyonlar;
         private Label lblTutarDetay;
 
@@ -62,6 +62,7 @@ namespace OtelRezervasyon.Formlar
         // ================================================================ arayüz
         private void BilesenleriOlustur()
         {
+            SuspendLayout();
             Text = "Rezervasyon İşlemleri";
             ClientSize = new Size(1180, 740);
             StartPosition = FormStartPosition.CenterParent;
@@ -148,19 +149,27 @@ namespace OtelRezervasyon.Formlar
             });
             cmbOdemeTuru.SelectedIndex = 1;
             btnCheckOut = new Button { Text = "Check-out", Location = new Point(380, 282), Size = new Size(120, 34), Anchor = AnchorStyles.Bottom | AnchorStyles.Left };
+            btnIptal = new Button { Text = "İptal Et", Location = new Point(520, 282), Size = new Size(120, 34), Anchor = AnchorStyles.Bottom | AnchorStyles.Left };
             btnYenile = new Button { Text = "Yenile", Location = new Point(1026, 282), Size = new Size(120, 34), Anchor = AnchorStyles.Bottom | AnchorStyles.Right };
             btnCheckIn.Click += (s, e) => CheckIn();
             btnCheckOut.Click += (s, e) => CheckOut();
+            btnIptal.Click += (s, e) => Iptal();
             btnYenile.Click += (s, e) => RezervasyonlariListele();
 
             grpListe.Controls.AddRange(new Control[]
             {
                 dgvRezervasyonlar, btnCheckIn,
                 new Label { Text = "Ödeme türü:", Location = new Point(160, 291), AutoSize = true, Anchor = AnchorStyles.Bottom | AnchorStyles.Left },
-                cmbOdemeTuru, btnCheckOut, btnYenile
+                cmbOdemeTuru, btnCheckOut, btnIptal, btnYenile
             });
 
             Controls.AddRange(new Control[] { grpArama, grpOdalar, grpListe });
+
+            // Yüksek DPI (%125, %150) ekranlarda form ve kontroller orantılı büyüsün
+            AutoScaleDimensions = new SizeF(96F, 96F);
+            AutoScaleMode = AutoScaleMode.Dpi;
+            ResumeLayout(false);
+            PerformLayout();
             SonuclariTemizle();
         }
 
@@ -371,6 +380,22 @@ namespace OtelRezervasyon.Formlar
             {
                 RezervasyonVeri.CheckIn(id.Value);
                 Mesaj.Bilgi("Check-in yapıldı. Oda durumu: Dolu.");
+                RezervasyonlariListele();
+            }
+            catch (Exception ex) { Mesaj.Hata(ex); }
+        }
+
+        /// <summary>Check-in yapılmamış (Aktif) rezervasyonu iptal eder; gelmeyen misafir kayıtları da böyle kapatılır.</summary>
+        private void Iptal()
+        {
+            int? id = SeciliRezervasyonId();
+            if (id == null) return;
+            if (!Mesaj.Onay($"{id} numaralı rezervasyon iptal edilsin mi?\nAlınmış kapora varsa iadesi ayrıca yapılmalıdır.")) return;
+
+            try
+            {
+                RezervasyonVeri.Iptal(id.Value);
+                Mesaj.Bilgi("Rezervasyon iptal edildi.");
                 RezervasyonlariListele();
             }
             catch (Exception ex) { Mesaj.Hata(ex); }

@@ -1,4 +1,4 @@
-/* =====================================================================
+﻿/* =====================================================================
    26. Otel Rezervasyon Sistemi - Veritabanı Scripti
    Öğrenci : VELİ EREN ARSLAN - 363425028
    Sunucu  : (localdb)\MSSQLLocalDB  (Visual Studio > SQL Server Object Explorer)
@@ -46,7 +46,12 @@ CREATE TABLE dbo.Odalar
     TabanFiyat  DECIMAL(10,2)     NOT NULL CONSTRAINT CK_Odalar_Fiyat CHECK (TabanFiyat > 0),
     Kapasite    INT               NOT NULL CONSTRAINT CK_Odalar_Kapasite CHECK (Kapasite BETWEEN 1 AND 6),
     Durum       NVARCHAR(10)      NOT NULL CONSTRAINT DF_Odalar_Durum DEFAULT N'Bos'
-                                           CONSTRAINT CK_Odalar_Durum CHECK (Durum IN (N'Bos', N'Dolu', N'Bakimda'))
+                                           CONSTRAINT CK_Odalar_Durum CHECK (Durum IN (N'Bos', N'Dolu', N'Bakimda')),
+    -- Tür ile kapasite tutarlı olmalı (C# sınıflarıyla aynı kural)
+    CONSTRAINT CK_Odalar_TurKapasite CHECK (
+        (Tur = N'TekKisilik'  AND Kapasite = 1) OR
+        (Tur = N'CiftKisilik' AND Kapasite = 2) OR
+        (Tur = N'Suit'        AND Kapasite BETWEEN 2 AND 6))
 );
 GO
 

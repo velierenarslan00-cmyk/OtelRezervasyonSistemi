@@ -12,6 +12,10 @@ namespace OtelRezervasyon
             CultureInfo.DefaultThreadCurrentCulture = new CultureInfo("tr-TR");
             CultureInfo.DefaultThreadCurrentUICulture = new CultureInfo("tr-TR");
 
+            // Yakalanmamış bir hata uygulamayı kapatmasın, mesajla gösterilsin
+            Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
+            Application.ThreadException += (s, e) => Mesaj.Hata(e.Exception);
+
             ApplicationConfiguration.Initialize();
             Application.Run(new AnaForm());
         }

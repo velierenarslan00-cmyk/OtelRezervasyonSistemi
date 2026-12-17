@@ -29,6 +29,7 @@ namespace OtelRezervasyon.Formlar
         // ------------------------------------------------------------ arayüz
         private void BilesenleriOlustur()
         {
+            SuspendLayout();
             Text = _yonetici ? "Oda Yönetimi (Yönetici)" : "Oda Listesi (Resepsiyon - salt okunur)";
             ClientSize = new Size(940, 560);
             StartPosition = FormStartPosition.CenterParent;
@@ -128,6 +129,12 @@ namespace OtelRezervasyon.Formlar
             }
 
             Controls.AddRange(new Control[] { dgvOdalar, lblOzet, panel });
+
+            // Yüksek DPI (%125, %150) ekranlarda form ve kontroller orantılı büyüsün
+            AutoScaleDimensions = new SizeF(96F, 96F);
+            AutoScaleMode = AutoScaleMode.Dpi;
+            ResumeLayout(false);
+            PerformLayout();
             Temizle();
         }
 
